@@ -64,9 +64,12 @@ export const Register = () => {
     setIsSubmitting(true);
 
     try {
+      console.log('📝 Starting registration for:', formData.email);
       await register(formData.email, formData.password);
+      console.log('✅ Registration complete, redirecting to dashboard');
       navigate('/dashboard');
     } catch (err) {
+      console.error('❌ Registration failed in form:', err);
       if (err.error?.includes('already registered')) {
         setErrors({
           email: 'This email is already registered. Please log in instead.',

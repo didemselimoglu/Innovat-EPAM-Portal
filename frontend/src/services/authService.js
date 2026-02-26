@@ -3,7 +3,7 @@
  * API calls for authentication
  */
 
-import api from './api.js';
+import { authAPI } from './api.js';
 
 class AuthService {
   /**
@@ -11,9 +11,15 @@ class AuthService {
    */
   async registerUser(email, password) {
     try {
-      const response = await api.authAPI.post('/register', { email, password });
+      console.log('🔐 Registering user:', email);
+      const response = await authAPI.post('/register', { email, password });
+      console.log('✅ Registration successful:', response.data);
       return response.data;
     } catch (error) {
+      console.error('❌ Registration error:', error);
+      console.error('Response data:', error.response?.data);
+      console.error('Response status:', error.response?.status);
+      console.error('Error message:', error.message);
       throw error.response?.data || { error: 'Registration failed' };
     }
   }
@@ -23,7 +29,7 @@ class AuthService {
    */
   async loginUser(email, password) {
     try {
-      const response = await api.authAPI.post('/login', { email, password });
+      const response = await authAPI.post('/login', { email, password });
       return response.data;
     } catch (error) {
       throw error.response?.data || { error: 'Login failed' };
@@ -35,7 +41,7 @@ class AuthService {
    */
   async logoutUser() {
     try {
-      const response = await api.authAPI.post('/logout');
+      const response = await authAPI.post('/logout');
       return response.data;
     } catch (error) {
       throw error.response?.data || { error: 'Logout failed' };
@@ -47,7 +53,7 @@ class AuthService {
    */
   async getCurrentUser() {
     try {
-      const response = await api.authAPI.get('/me');
+      const response = await authAPI.get('/me');
       return response.data;
     } catch (error) {
       throw error.response?.data || { error: 'Failed to fetch user' };
@@ -59,7 +65,7 @@ class AuthService {
    */
   async changePassword(currentPassword, newPassword) {
     try {
-      const response = await api.authAPI.post('/change-password', {
+      const response = await authAPI.post('/change-password', {
         currentPassword,
         newPassword,
       });

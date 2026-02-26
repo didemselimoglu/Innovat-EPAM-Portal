@@ -45,16 +45,19 @@ textarea {
 
 button[type='submit'],
 .btn-primary {
-  @apply inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2 font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors;
+  @apply inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2 font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2;
+  transition: background-color 0.2s ease;
 }
 
 button[type='button'],
 .btn-secondary {
-  @apply inline-flex items-center justify-center rounded-lg bg-white px-4 py-2 font-medium text-gray-900 border border-gray-300 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors;
+  @apply inline-flex items-center justify-center rounded-lg bg-white px-4 py-2 font-medium text-gray-900 border border-gray-300 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2;
+  transition: background-color 0.2s ease;
 }
 
 .btn-danger {
-  @apply inline-flex items-center justify-center rounded-lg bg-red-600 px-4 py-2 font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors;
+  @apply inline-flex items-center justify-center rounded-lg bg-red-600 px-4 py-2 font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2;
+  transition: background-color 0.2s ease;
 }
 
 /* Cards */
@@ -94,7 +97,7 @@ button[type='button'],
 
 /* Transitions */
 .transition-all {
-  @apply transition-all duration-200;
+  transition: all 0.2s ease;
 }
 
 /* Responsive grid */
@@ -120,7 +123,8 @@ p {
 }
 
 a {
-  @apply text-indigo-600 hover:text-indigo-700 transition-colors;
+  @apply text-indigo-600 hover:text-indigo-700;
+  transition: color 0.2s ease;
 }
 
 /* Utility classes */
