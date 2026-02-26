@@ -6,7 +6,7 @@
 
 **Strategy**: Lean 1-day MVP with optional file attachments. 85 tasks total, 4 minimal optional tests.
 
-**Tests**: Tests are OPTIONAL. Include 4 minimal tests (auth + status transitions) if team requests TDD.
+**Tests**: Tests are not OPTIONAL. Include 4 minimal tests (auth + status transitions) if team requests TDD.
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
@@ -22,13 +22,13 @@
 
 **Purpose**: Project initialization and basic structure for both backend and frontend
 
-- [ ] T001 Initialize project directories: `backend/`, `frontend/`, and root configuration files
-- [ ] T002 [P] Setup backend Node.js project with Express dependencies in `backend/package.json`
-- [ ] T003 [P] Setup frontend React + Vite project in `frontend/package.json`
-- [ ] T004 [P] Configure SQLite database file and connection in `backend/src/config/database.js`
-- [ ] T005 [P] Setup TypeScript/JavaScript configuration files (tsconfig.json, .eslintrc, .prettierrc)
-- [ ] T006 [P] Create root README.md with quickstart instructions for both frontend and backend
-- [ ] T007 Create .env.example with required environment variables (JWT_SECRET, DATABASE_URL, PORT, etc.)
+- [x] T001 Initialize project directories: `backend/`, `frontend/`, and root configuration files
+- [x] T002 [P] Setup backend Node.js project with Express dependencies in `backend/package.json`
+- [x] T003 [P] Setup frontend React + Vite project in `frontend/package.json`
+- [x] T004 [P] Configure SQLite database file and connection in `backend/src/config/database.js`
+- [x] T005 [P] Setup TypeScript/JavaScript configuration files (tsconfig.json, .eslintrc, .prettierrc)
+- [x] T006 [P] Create root README.md with quickstart instructions for both frontend and backend
+- [x] T007 Create .env.example with required environment variables (JWT_SECRET, DATABASE_URL, PORT, etc.)
 
 ---
 
@@ -38,21 +38,21 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T008 Setup SQLite schema and database initialization script in `backend/src/migrations/init.sql`
-- [ ] T009 [P] Create database service/wrapper in `backend/src/services/database.js`
-- [ ] T010 [P] Implement JWT authentication middleware in `backend/src/middlewares/auth.js`
-- [ ] T011 [P] Implement role-based authorization middleware in `backend/src/middlewares/authorize.js`
-- [ ] T012 [P] Setup Express app with middleware stack in `backend/src/app.js`
-- [ ] T013 [P] Configure Multer for file uploads in `backend/src/config/multer.js`
-- [ ] T014 [P] Create validation utilities in `backend/src/utils/validators.js`
-- [ ] T015 [P] Create error handling middleware and utilities in `backend/src/middlewares/errorHandler.js`
-- [ ] T016 [P] Setup CORS and security headers in `backend/src/app.js`
-- [ ] T017 [P] Setup basic logger for errors in `backend/src/utils/logger.js`
-- [ ] T018 [P] Configure frontend API client/service in `frontend/src/services/api.js`
-- [ ] T019 [P] Setup React Router configuration in `frontend/src/routes/index.js`
-- [ ] T020 [P] Create basic layout component in `frontend/src/components/Layout.jsx`
-- [ ] T021 [P] Setup TailwindCSS configuration in `frontend/`
-- [ ] T022 Create basic global styles in `frontend/src/styles/globals.css`
+- [x] T008 Setup SQLite schema and database initialization script in `backend/src/migrations/init.sql`
+- [x] T009 [P] Create database service/wrapper in `backend/src/services/database.js`
+- [x] T010 [P] Implement JWT authentication middleware in `backend/src/middlewares/auth.js`
+- [x] T011 [P] Implement role-based authorization middleware in `backend/src/middlewares/authorize.js`
+- [x] T012 [P] Setup Express app with middleware stack in `backend/src/app.js`
+- [x] T013 [P] Configure Multer for file uploads in `backend/src/config/multer.js`
+- [x] T014 [P] Create validation utilities in `backend/src/utils/validators.js`
+- [x] T015 [P] Create error handling middleware and utilities in `backend/src/middlewares/errorHandler.js`
+- [x] T016 [P] Setup CORS and security headers in `backend/src/app.js`
+- [x] T017 [P] Setup basic logger for errors in `backend/src/utils/logger.js`
+- [x] T018 [P] Configure frontend API client/service in `frontend/src/services/api.js`
+- [x] T019 [P] Setup React Router configuration in `frontend/src/routes/index.js`
+- [x] T020 [P] Create basic layout component in `frontend/src/components/Layout.jsx`
+- [x] T021 [P] Setup TailwindCSS configuration in `frontend/`
+- [x] T022 Create basic global styles in `frontend/src/styles/globals.css`
 
 **Checkpoint**: Foundation ready - all middleware, routes, and basic infrastructure in place
 
@@ -68,46 +68,46 @@
 - Verify logged-in users can view protected routes
 - Verify logged-out users cannot access protected routes
 
-### Tests for User Story 1 (OPTIONAL) ⚠️
+### Tests for User Story 1 
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T025 [US1] Create authentication tests in `backend/tests/auth.test.js` (register, login, JWT validation)
+- [x] T025 [US1] Create authentication tests in `backend/tests/auth.test.js` (register, login, JWT validation)
 
 ### Implementation for User Story 1
 
 **Backend - Models & Repositories**
 
-- [ ] T026 [P] [US1] Create User model with schema definition in `backend/src/models/User.js`
-- [ ] T027 [P] [US1] Create User repository with CRUD operations in `backend/src/repositories/UserRepository.js`
+- [x] T026 [P] [US1] Create User model with schema definition in `backend/src/models/User.js`
+- [x] T027 [P] [US1] Create User repository with CRUD operations in `backend/src/repositories/UserRepository.js`
 
 **Backend - Services**
 
-- [ ] T028 [US1] Implement AuthService with register, login, logout methods in `backend/src/services/AuthService.js`
-- [ ] T029 [US1] Add password hashing and JWT token generation to AuthService in `backend/src/services/AuthService.js`
+- [x] T028 [US1] Implement AuthService with register, login, logout methods in `backend/src/services/AuthService.js`
+- [x] T029 [US1] Add password hashing and JWT token generation to AuthService in `backend/src/services/AuthService.js`
 
 **Backend - Controllers & Routes**
 
-- [ ] T030 [US1] Create auth controller with register/login/logout handlers in `backend/src/controllers/authController.js`
-- [ ] T031 [US1] Create auth routes in `backend/src/routes/authRoutes.js` (POST /auth/register, POST /auth/login, POST /auth/logout)
-- [ ] T032 [US1] Register auth routes in `backend/src/app.js`
+- [x] T030 [US1] Create auth controller with register/login/logout handlers in `backend/src/controllers/authController.js`
+- [x] T031 [US1] Create auth routes in `backend/src/routes/authRoutes.js` (POST /auth/register, POST /auth/login, POST /auth/logout)
+- [x] T032 [US1] Register auth routes in `backend/src/app.js`
 
 **Frontend - UI Components**
 
-- [ ] T033 [P] [US1] Create Login page component in `frontend/src/pages/Login.jsx`
-- [ ] T034 [P] [US1] Create Register page component in `frontend/src/pages/Register.jsx`
-- [ ] T035 [P] [US1] Create Navbar component with logout button in `frontend/src/components/Navbar.jsx`
+- [x] T033 [P] [US1] Create Login page component in `frontend/src/pages/Login.jsx`
+- [x] T034 [P] [US1] Create Register page component in `frontend/src/pages/Register.jsx`
+- [x] T035 [P] [US1] Create Navbar component with logout button in `frontend/src/components/Navbar.jsx`
 
 **Frontend - Services & Context**
 
-- [ ] T036 [P] [US1] Create AuthContext for global auth state in `frontend/src/context/AuthContext.jsx`
-- [ ] T037 [P] [US1] Create authentication service in `frontend/src/services/authService.js`
-- [ ] T038 [US1] Create Protected Route component in `frontend/src/components/ProtectedRoute.jsx`
+- [x] T036 [P] [US1] Create AuthContext for global auth state in `frontend/src/context/AuthContext.jsx`
+- [x] T037 [P] [US1] Create authentication service in `frontend/src/services/authService.js`
+- [x] T038 [US1] Create Protected Route component in `frontend/src/components/ProtectedRoute.jsx`
 
 **Frontend - Integration**
 
-- [ ] T039 [US1] Integrate auth routes into main router in `frontend/src/routes/index.js`
-- [ ] T040 [US1] Add login/register forms with validation in frontend components
+- [x] T039 [US1] Integrate auth routes into main router in `frontend/src/routes/index.js`
+- [x] T040 [US1] Add login/register forms with validation in frontend components
 
 **Checkpoint**: User Story 1 is complete - users can register, login, and access protected routes
 
@@ -123,9 +123,9 @@
 - Verify ideas are saved with or without file attachments
 - Verify unauthenticated users cannot submit ideas
 
-### Tests for User Story 2 (OPTIONAL) ⚠️
+### Tests for User Story 2 
 
-- [ ] T041 [US2] Create idea submission tests in `backend/tests/ideas.test.js` (submit with/without file, validation)
+- [x] T041 [US2] Create idea submission tests in `backend/tests/ideas.test.js` (submit with/without file, validation)
 
 ### Implementation for User Story 2
 
@@ -174,9 +174,9 @@
 - Verify unauthenticated users cannot access idea lists
 - Verify idea metadata (title, description, status) is displayed correctly
 
-### Tests for User Story 3 (OPTIONAL) ⚠️
+### Tests for User Story 3 
 
-- [ ] T055 [US3] Create idea listing tests in `backend/tests/listing.test.js` (role-based filtering)
+- [x] T055 [US3] Create idea listing tests in `backend/tests/listing.test.js` (role-based filtering)
 
 ### Implementation for User Story 3
 
@@ -222,9 +222,9 @@
 - Verify status transitions follow defined rules (submitted → under_review → accepted/rejected)
 - Verify submitters cannot change idea status
 
-### Tests for User Story 4 (OPTIONAL) ⚠️
+### Tests for User Story 4 
 
-- [ ] T068 [US4] Create status transition tests in `backend/tests/evaluation.test.js` (valid/invalid transitions, required comments)
+- [x] T068 [US4] Create status transition tests in `backend/tests/evaluation.test.js` (valid/invalid transitions, required comments)
 
 ### Implementation for User Story 4
 
