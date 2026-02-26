@@ -5,6 +5,10 @@ import Login from '../pages/Login';
 import Register from '../pages/Register';
 import Dashboard from '../pages/Dashboard';
 import SubmitIdea from '../pages/SubmitIdea';
+import IdeasList from '../pages/IdeasList';
+import IdeaDetail from '../pages/IdeaDetail';
+import AdminDashboard from '../pages/AdminDashboard';
+import AdminIdeasList from '../pages/AdminIdeasList';
 import ProtectedRoute from '../components/ProtectedRoute';
 
 /**
@@ -52,17 +56,43 @@ const router = createBrowserRouter([
         ),
       },
 
+      // Ideas listing route (require authentication)
+      {
+        path: 'ideas',
+        element: (
+          <ProtectedRoute>
+            <IdeasList />
+          </ProtectedRoute>
+        ),
+      },
+
+      // Idea detail route (require authentication)
+      {
+        path: 'ideas/:id',
+        element: (
+          <ProtectedRoute>
+            <IdeaDetail />
+          </ProtectedRoute>
+        ),
+      },
+
       // Admin routes (require admin role)
-      // {
-      //   path: 'admin',
-      //   element: <ProtectedRoute requiredRole="admin"><AdminDashboard /></ProtectedRoute>,
-      //   children: [
-      //     {
-      //       path: 'ideas',
-      //       element: <AdminIdeasList />,
-      //     },
-      //   ],
-      // },
+      {
+        path: 'admin',
+        element: (
+          <ProtectedRoute requiredRole="admin">
+            <AdminDashboard />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: 'admin/ideas',
+        element: (
+          <ProtectedRoute requiredRole="admin">
+            <AdminIdeasList />
+          </ProtectedRoute>
+        ),
+      },
     ],
   },
 

@@ -32,27 +32,27 @@ export const Navbar = () => {
             {isAuthenticated ? (
               <>
                 <Link
-                  to="/dashboard"
+                  to={user?.role === 'admin' ? '/admin' : '/dashboard'}
                   className="text-gray-600 hover:text-gray-900 font-medium transition"
                 >
-                  Dashboard
+                  {user?.role === 'admin' ? '📊 Admin Panel' : 'Dashboard'}
                 </Link>
 
-                <Link
-                  to="/submit-idea"
-                  className="bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded-lg font-medium transition"
-                >
-                  ✨ Submit Idea
-                </Link>
-
-                {user?.role === 'admin' && (
+                {user?.role !== 'admin' && (
                   <Link
-                    to="/admin"
-                    className="text-gray-600 hover:text-gray-900 font-medium transition"
+                    to="/submit-idea"
+                    className="bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded-lg font-medium transition"
                   >
-                    Admin Panel
+                    ✨ Submit Idea
                   </Link>
                 )}
+
+                <Link
+                  to="/ideas"
+                  className="text-gray-600 hover:text-gray-900 font-medium transition"
+                >
+                  📋 Ideas
+                </Link>
 
                 {/* User Menu Dropdown */}
                 <div className="relative">

@@ -193,19 +193,19 @@
 
 **Frontend - UI Components**
 
-- [ ] T061 [P] [US3] Create Ideas List page in `frontend/src/pages/IdeasList.jsx`
-- [ ] T062 [P] [US3] Create Idea Card component in `frontend/src/components/IdeaCard.jsx`
-- [ ] T063 [P] [US3] Create Idea Detail page in `frontend/src/pages/IdeaDetail.jsx`
+- [x] T061 [P] [US3] Create Ideas List page in `frontend/src/pages/IdeasList.jsx`
+- [x] T062 [P] [US3] Create Idea Card component in `frontend/src/components/IdeaCard.jsx`
+- [x] T063 [P] [US3] Create Idea Detail page in `frontend/src/pages/IdeaDetail.jsx`
 
 **Frontend - Services**
 
-- [ ] T064 [P] [US3] Add getIdeas and getIdeaDetail methods to ideaService in `frontend/src/services/ideaService.js`
+- [x] T064 [P] [US3] Add getIdeas and getIdeaDetail methods to ideaService in `frontend/src/services/ideaService.js`
 
 **Frontend - Integration**
 
-- [ ] T065 [US3] Integrate idea list routes into router in `frontend/src/routes/index.js`
-- [ ] T066 [US3] Add navigation to ideas list from navbar
-- [ ] T067 [US3] Create dashboard page that shows idea list based on user role
+- [x] T065 [US3] Integrate idea list routes into router in `frontend/src/routes/index.js`
+- [x] T066 [US3] Add navigation to ideas list from navbar
+- [x] T067 [US3] Create dashboard page that shows idea list based on user role
 
 **Checkpoint**: User Story 3 is complete - submitters and admins can view ideas with proper role-based access
 

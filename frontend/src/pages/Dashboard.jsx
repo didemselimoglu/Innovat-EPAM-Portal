@@ -1,10 +1,12 @@
 /**
- * Dashboard Page - Frontend
+ * Dashboard Page - T067
  * User dashboard after authentication
+ * Shows quick links to submit ideas and view ideas list
  */
 
 import React from 'react';
 import { useAuth } from '../context/AuthContext';
+import { Link } from 'react-router-dom';
 
 export const Dashboard = () => {
   const { user } = useAuth();
@@ -32,9 +34,12 @@ export const Dashboard = () => {
                 ? 'Review and manage all submitted ideas'
                 : 'View and manage your submitted ideas'}
             </p>
-            <button className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition">
+            <Link
+              to="/ideas"
+              className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition"
+            >
               {user?.role === 'admin' ? 'View All Ideas' : 'View My Ideas'}
-            </button>
+            </Link>
           </div>
 
           {/* Submit Idea Section */}
@@ -47,9 +52,12 @@ export const Dashboard = () => {
                 Do you have an innovative idea? Share it with the EPAM community
                 and get valuable feedback.
               </p>
-              <button className="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg transition">
+              <Link
+                to="/submit-idea"
+                className="inline-block bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg transition"
+              >
                 Submit Idea
-              </button>
+              </Link>
             </div>
           )}
 
