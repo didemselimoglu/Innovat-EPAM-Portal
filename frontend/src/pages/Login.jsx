@@ -12,10 +12,8 @@ export const Login = () => {
   const { login, loading, error: authError } = useAuth();
 
   const [formData, setFormData] = useState({ email: '', password: '' });
-  const [selectedRole, setSelectedRole] = useState('submitter');
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [roleWarning, setRoleWarning] = useState(null);
 
   const validateForm = () => {
     const newErrors = {};
@@ -60,26 +58,16 @@ export const Login = () => {
     }
 
     setIsSubmitting(true);
-    setRoleWarning(null);
 
     try {
       const result = await login(formData.email, formData.password);
-      
-      // Check if actual role matches selected role
-      if (result.user.role !== selectedRole) {
-        setRoleWarning(
-          `Note: Your account is registered as a ${result.user.role}. Redirecting to ${result.user.role} dashboard.`
-        );
-      }
 
-      // Redirect based on actual user role from database
-      setTimeout(() => {
-        if (result.user.role === 'admin') {
-          navigate('/admin');
-        } else {
-          navigate('/dashboard');
-        }
-      }, roleWarning ? 1500 : 0);
+      // Redirect based on actual user role returned from backend
+      if (result.user.role === 'admin') {
+        navigate('/admin');
+      } else {
+        navigate('/dashboard');
+      }
     } catch (err) {
       setErrors({
         submit: err.error || 'Login failed. Please try again.',
@@ -98,56 +86,6 @@ export const Login = () => {
         </div>
 
         <h2 className="text-2xl font-bold text-gray-800 mb-6 text-center">Sign In</h2>
-
-        {/* Role Selector */}
-        <div className="mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
-          <p className="text-sm font-medium text-gray-700 mb-3 text-center">Select Role:</p>
-          <div className="flex gap-3">
-            {/* Submitter Button */}
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedRole('submitter');
-                setRoleWarning(null);
-              }}
-              className={`flex-1 py-2 px-3 rounded-lg font-medium transition ${
-                selectedRole === 'submitter'
-                  ? 'bg-blue-600 text-white ring-2 ring-blue-300'
-                  : 'bg-white text-gray-700 border border-gray-300 hover:border-gray-400'
-              }`}
-            >
-              👤 Submitter
-            </button>
-
-            {/* Admin Button */}
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedRole('admin');
-                setRoleWarning(null);
-              }}
-              className={`flex-1 py-2 px-3 rounded-lg font-medium transition ${
-                selectedRole === 'admin'
-                  ? 'bg-purple-600 text-white ring-2 ring-purple-300'
-                  : 'bg-white text-gray-700 border border-gray-300 hover:border-gray-400'
-              }`}
-            >
-              👨‍💼 Admin
-            </button>
-          </div>
-          <p className="text-xs text-gray-600 mt-2 text-center">
-            {selectedRole === 'admin'
-              ? '⚠️ Login with an admin account'
-              : '✓ Standard innovation submitter account'}
-          </p>
-        </div>
-
-        {/* Role Warning */}
-        {roleWarning && (
-          <div className="mb-4 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
-            <p className="text-yellow-800 text-sm">{roleWarning}</p>
-          </div>
-        )}
 
         {(errors.submit || authError) && (
           <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg">
@@ -203,13 +141,12 @@ export const Login = () => {
           </button>
         </form>
 
-        {/* Test Accounts Info */}
+        {/* Info */}
         <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg text-xs text-blue-700">
-          <p className="font-medium mb-2">💡 Testing:</p>
+          <p className="font-medium mb-2">💡 Note:</p>
           <ul className="space-y-1">
             <li>• New accounts default to <strong>Submitter</strong> role</li>
-            <li>• To test <strong>Admin</strong>, ask your administrator to promote you</li>
-            <li>• Select your role above before signing in</li>
+            <li>• Admin access is granted by your administrator</li>
           </ul>
         </div>
 

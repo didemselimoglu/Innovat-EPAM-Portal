@@ -39,9 +39,9 @@ CREATE TABLE IF NOT EXISTS file_attachments (
 -- Review Decisions Table
 CREATE TABLE IF NOT EXISTS review_decisions (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
-  idea_id INTEGER NOT NULL UNIQUE,
+  idea_id INTEGER NOT NULL,
   status TEXT CHECK(status IN ('under_review', 'accepted', 'rejected')) NOT NULL,
-  comment TEXT,
+  comment TEXT NOT NULL,
   decision_date DATETIME DEFAULT CURRENT_TIMESTAMP,
   admin_id INTEGER NOT NULL,
   FOREIGN KEY (idea_id) REFERENCES ideas(id) ON DELETE CASCADE,

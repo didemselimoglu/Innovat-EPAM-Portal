@@ -208,21 +208,110 @@ export default class IdeaService {
   }
 
   /**
-   * Update idea status (admin only)
+   * T070: Update idea status with validation and transition logic
+   * Validates status transitions and ensures proper workflow
    */
-  static async updateIdeaStatus(ideaId, newStatus) {
-    const validStatuses = ['submitted', 'under_review', 'accepted', 'rejected'];
-
-    if (!validStatuses.includes(newStatus)) {
-      throw new Error(`Invalid status. Valid statuses: ${validStatuses.join(', ')}`);
+  static async updateIdeaStatus(ideaId, newStatus, comment, adminId) {
+    // Validate inputs
+    if (!comment || typeof comment !== 'string' || comment.trim().length === 0) {
+      throw new Error('Comment is required for status changes');
     }
 
-    const updated = await IdeaRepository.updateIdeaStatus(ideaId, newStatus);
+    if (comment.trim().length === 0) {
+      throw new Error('Comment cannot be empty');
+    }
 
-    if (!updated) {
+    // Get current idea to check current status
+    const currentIdea = await IdeaRepository.getIdeaById(ideaId);
+    if (!currentIdea) {
       throw new Error('Idea not found');
     }
 
-    return await IdeaRepository.getIdeaById(ideaId);
+    // Validate status value
+    const validStatuses = ['submitted', 'under_review', 'accepted', 'rejected'];
+    if (!validStatuses.includes(newStatus)) {
+      throw new Error('Invalid status value');
+    }
+
+    // Validate status transition
+    if (!this.isValidStatusTransition(currentIdea.status, newStatus)) {
+      throw new Error(`Invalid status transition from ${currentIdea.status} to ${newStatus}`);
+    }
+
+    // Update the idea status
+    const updated = await IdeaRepository.updateIdeaStatus(ideaId, newStatus);
+    if (!updated) {
+      throw new Error('Failed to update idea status');
+    }
+
+    // Return the updated idea with comment for response
+    const updatedIdea = await IdeaRepository.getIdeaById(ideaId);
+    return {
+      ...updatedIdea.toJSON(),
+      comment: comment.trim(),
+    };
+  }
+
+  /**
+   * T070: Validate if a status transition is allowed
+   * Implements the business rules for idea evaluation workflow
+   */
+  static isValidStatusTransition(currentStatus, newStatus) {
+    const validTransitions = {
+      'submitted': ['under_review'],
+      'under_review': ['accepted', 'rejected'],
+      'accepted': [], // Final state - no transitions allowed
+      'rejected': [], // Final state - no transitions allowed
+    };
+
+    if (!validTransitions[currentStatus]) {
+      return false;
+    }
+
+    return validTransitions[currentStatus].includes(newStatus);
+  }
+
+  /**
+   * T070: Get allowed next statuses for a given current status
+   * Used by frontend to show available status options
+   */
+  static getAllowedStatusTransitions(currentStatus) {
+    const validTransitions = {
+      'submitted': ['under_review'],
+      'under_review': ['accepted', 'rejected'],
+      'accepted': [],
+      'rejected': [],
+    };
+
+    return validTransitions[currentStatus] || [];
+  }
+
+  /**
+   * T070: Validate comment requirements for status changes
+   */
+  static validateStatusChangeComment(comment) {
+    const errors = {};
+
+    if (!comment) {
+      errors.comment = 'Comment is required for status changes';
+      return errors;
+    }
+
+    if (typeof comment !== 'string') {
+      errors.comment = 'Comment must be a string';
+      return errors;
+    }
+
+    if (comment.trim().length === 0) {
+      errors.comment = 'Comment cannot be empty';
+      return errors;
+    }
+
+    if (comment.trim().length > 2000) {
+      errors.comment = 'Comment must not exceed 2000 characters';
+      return errors;
+    }
+
+    return errors;
   }
 }

@@ -61,7 +61,7 @@ class IdeaService {
   }
 
   /**
-   * Update idea status (admin only)
+   * Update idea status (admin only) - T079
    * Requires: status, comment
    */
   async updateIdeaStatus(ideaId, status, comment) {
@@ -75,7 +75,25 @@ class IdeaService {
       return response.data;
     } catch (error) {
       console.error('❌ Update error:', error);
-      throw error.response?.data || { error: 'Failed to update idea' };
+      const errorMessage = error.response?.data?.error || 'Failed to update idea';
+      throw new Error(errorMessage);
+    }
+  }
+
+  /**
+   * Get allowed status transitions for an idea (admin only) - T079
+   * Returns array of valid next statuses for the given idea
+   */
+  async getAllowedStatusTransitions(ideaId) {
+    try {
+      console.log(`🔄 Fetching allowed transitions for idea #${ideaId}...`);
+      const response = await api.get(`/ideas/${ideaId}/status-transitions`);
+      console.log('✅ Allowed transitions fetched:', response.data);
+      return response.data.allowedTransitions || [];
+    } catch (error) {
+      console.error('❌ Fetch transitions error:', error);
+      const errorMessage = error.response?.data?.error || 'Failed to fetch allowed transitions';
+      throw new Error(errorMessage);
     }
   }
 }

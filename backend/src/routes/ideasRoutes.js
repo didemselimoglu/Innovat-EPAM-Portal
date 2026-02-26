@@ -12,6 +12,7 @@ import {
   getIdeas,
   getIdeaDetail,
   updateIdeaStatus,
+  getAllowedStatusTransitions,
 } from '../controllers/ideasController.js';
 
 const router = express.Router();
@@ -61,6 +62,18 @@ router.patch(
   authenticateToken,
   authorize('admin'),
   updateIdeaStatus
+);
+
+/**
+ * GET /ideas/:id/status-transitions
+ * Get allowed status transitions for an idea
+ * Requires: admin role
+ */
+router.get(
+  '/:id/status-transitions',
+  authenticateToken,
+  authorize('admin'),
+  getAllowedStatusTransitions
 );
 
 export default router;

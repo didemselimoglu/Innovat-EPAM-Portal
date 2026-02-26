@@ -24,9 +24,10 @@ export const ProtectedRoute = ({ children, requiredRole = null }) => {
     return <Navigate to="/login" replace />;
   }
 
-  // Check role if required
+  // Check role if required — redirect to the user's own dashboard on mismatch
   if (requiredRole && user?.role !== requiredRole) {
-    return <Navigate to="/" replace />;
+    const fallback = user?.role === 'admin' ? '/admin' : '/dashboard';
+    return <Navigate to={fallback} replace />;
   }
 
   return children;

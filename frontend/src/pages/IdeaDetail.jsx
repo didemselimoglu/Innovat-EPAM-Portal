@@ -1,5 +1,5 @@
 /**
- * Idea Detail Page - T063
+ * Idea Detail Page - T063, T078
  * Displays full details of a submitted idea
  * Shows evaluation panel for admins
  */
@@ -8,6 +8,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import IdeaService from '../services/ideaService';
+import EvaluationPanel from '../components/EvaluationPanel';
 
 const IdeaDetail = () => {
   const { id } = useParams();
@@ -16,8 +17,6 @@ const IdeaDetail = () => {
   const [idea, setIdea] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [updating, setUpdating] = useState(false);
-  const [statusComment, setStatusComment] = useState('');
 
   useEffect(() => {
     const fetchIdea = async () => {
@@ -38,6 +37,12 @@ const IdeaDetail = () => {
       fetchIdea();
     }
   }, [id]);
+
+  // Handle evaluation completion 
+  const handleEvaluationComplete = (updatedIdea) => {
+    // Update the idea state with the new data
+    setIdea(updatedIdea);
+  };
 
   // Format date
   const formatDate = (dateString) => {
@@ -194,55 +199,13 @@ const IdeaDetail = () => {
           </div>
         </div>
 
-        {/* Admin evaluation panel */}
+        {/* Admin evaluation panel - T078 */}
         {user?.role === 'admin' && (
           <div className="bg-white rounded-lg shadow-sm p-8">
-            <h2 className="text-xl font-semibold text-gray-900 mb-6">
-              Admin Evaluation
-            </h2>
-
-            {/* Status change buttons */}
-            <div className="mb-6">
-              <p className="text-gray-700 font-medium mb-3">Change Status:</p>
-              <div className="flex gap-2 flex-wrap">
-                {['under_review', 'accepted', 'rejected'].map((status) => (
-                  <button
-                    key={status}
-                    onClick={() => handleStatusUpdate(status)}
-                    disabled={updating || idea.status === status}
-                    className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-                      idea.status === status
-                        ? 'bg-gray-100 text-gray-500 cursor-not-allowed'
-                        : 'bg-blue-600 text-white hover:bg-blue-700 disabled:bg-gray-400'
-                    }`}
-                  >
-                    {status.replace('_', ' ')}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Comment input */}
-            <div className="mb-4">
-              <label htmlFor="comment" className="block text-sm font-medium text-gray-700 mb-2">
-                Evaluation Comment (required for status change)
-              </label>
-              <textarea
-                id="comment"
-                value={statusComment}
-                onChange={(e) => setStatusComment(e.target.value)}
-                placeholder="Enter your evaluation comment..."
-                rows="4"
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500"
-              />
-            </div>
-
-            {statusComment && (
-              <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg text-sm text-blue-800 mb-4">
-                <p className="font-semibold mb-1">Comment Preview:</p>
-                <p>{statusComment}</p>
-              </div>
-            )}
+            <EvaluationPanel 
+              idea={idea} 
+              onEvaluationComplete={handleEvaluationComplete}
+            />
           </div>
         )}
       </div>
