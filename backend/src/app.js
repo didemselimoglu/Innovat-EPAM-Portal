@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import { errorHandler, notFoundHandler } from './middlewares/errorHandler.js';
 import { logRequest } from './utils/logger.js';
 import authRoutes from './routes/authRoutes.js';
+import ideasRoutes from './routes/ideasRoutes.js';
 
 // Load environment variables
 dotenv.config();
@@ -66,11 +67,8 @@ app.get('/health', (req, res) => {
 // Mount authentication routes
 app.use('/auth', authRoutes);
 
-/**
- * Mount idea routes
- * import ideaRoutes from './routes/ideaRoutes.js';
- * app.use('/ideas', ideaRoutes);
- */
+// Mount idea routes
+app.use('/ideas', ideasRoutes);
 
 /**
  * Mount admin routes

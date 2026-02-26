@@ -4,6 +4,7 @@ import Home from '../pages/Home';
 import Login from '../pages/Login';
 import Register from '../pages/Register';
 import Dashboard from '../pages/Dashboard';
+import SubmitIdea from '../pages/SubmitIdea';
 import ProtectedRoute from '../components/ProtectedRoute';
 
 /**
@@ -37,6 +38,16 @@ const router = createBrowserRouter([
         element: (
           <ProtectedRoute>
             <Dashboard />
+          </ProtectedRoute>
+        ),
+      },
+
+      // Idea submission route (require authentication)
+      {
+        path: 'submit-idea',
+        element: (
+          <ProtectedRoute>
+            <SubmitIdea />
           </ProtectedRoute>
         ),
       },

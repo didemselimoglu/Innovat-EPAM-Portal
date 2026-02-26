@@ -38,6 +38,13 @@ export const Navbar = () => {
                   Dashboard
                 </Link>
 
+                <Link
+                  to="/submit-idea"
+                  className="bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded-lg font-medium transition"
+                >
+                  ✨ Submit Idea
+                </Link>
+
                 {user?.role === 'admin' && (
                   <Link
                     to="/admin"

@@ -125,40 +125,40 @@
 
 ### Tests for User Story 2 
 
-- [x] T041 [US2] Create idea submission tests in `backend/tests/ideas.test.js` (submit with/without file, validation)
+- [x] T041 [US2] Create idea submission tests in `backend/tests/ideas.test.js` (20 test cases covering validation, auth, file handling)
 
 ### Implementation for User Story 2
 
 **Backend - Models & Repositories**
 
-- [ ] T042 [P] [US2] Create Idea model with schema definition in `backend/src/models/Idea.js`
-- [ ] T043 [P] [US2] Create FileAttachment model with schema definition in `backend/src/models/FileAttachment.js`
-- [ ] T044 [P] [US2] Create Idea repository in `backend/src/repositories/IdeaRepository.js`
+- [x] T042 [P] [US2] Create Idea model with schema definition in `backend/src/models/Idea.js`
+- [x] T043 [P] [US2] Create FileAttachment model with schema definition in `backend/src/models/FileAttachment.js`
+- [x] T044 [P] [US2] Create Idea repository in `backend/src/repositories/IdeaRepository.js`
 
 **Backend - Services**
 
-- [ ] T045 [US2] Implement IdeaService for idea creation with optional file attachment in `backend/src/services/IdeaService.js`
-- [ ] T046 [US2] Add optional file validation (type, size) to IdeaService - only runs if file provided
+- [x] T045 [US2] Implement IdeaService for idea creation with optional file attachment in `backend/src/services/IdeaService.js`
+- [x] T046 [US2] Add optional file validation (type, size) to IdeaService - only runs if file provided
 
 **Backend - Controllers & Routes**
 
-- [ ] T047 [US2] Create ideas controller with submit/create handler in `backend/src/controllers/ideasController.js`
-- [ ] T048 [US2] Create ideas routes in `backend/src/routes/ideasRoutes.js` (POST /ideas with optional file upload)
-- [ ] T049 [US2] Register ideas routes in `backend/src/app.js`
+- [x] T047 [US2] Create ideas controller with submit/create handler in `backend/src/controllers/ideasController.js`
+- [x] T048 [US2] Create ideas routes in `backend/src/routes/ideasRoutes.js` (POST /ideas with optional file upload)
+- [x] T049 [US2] Register ideas routes in `backend/src/app.js`
 
 **Frontend - UI Components**
 
-- [ ] T050 [P] [US2] Create Idea Submission form page in `frontend/src/pages/SubmitIdea.jsx`
-- [ ] T051 [P] [US2] Create optional File Upload component in `frontend/src/components/FileUpload.jsx`
+- [x] T050 [P] [US2] Create Idea Submission form page in `frontend/src/pages/SubmitIdea.jsx`
+- [x] T051 [P] [US2] Create optional File Upload component in `frontend/src/components/FileUpload.jsx`
 
 **Frontend - Services**
 
-- [ ] T052 [P] [US2] Create idea service in `frontend/src/services/ideaService.js`
+- [x] T052 [P] [US2] Create idea service in `frontend/src/services/ideaService.js`
 
 **Frontend - Integration**
 
-- [ ] T053 [US2] Integrate idea submission route into router in `frontend/src/routes/index.js`
-- [ ] T054 [US2] Add navigation link to idea submission page from navbar
+- [x] T053 [US2] Integrate idea submission route into router in `frontend/src/routes/index.js`
+- [x] T054 [US2] Add navigation link to idea submission page from navbar
 
 **Checkpoint**: User Story 2 is complete - submitters can create and submit ideas with optional file attachments
 
@@ -182,14 +182,14 @@
 
 **Backend - Services**
 
-- [ ] T056 [US3] Implement role-based filtering in IdeaService for listing in `backend/src/services/IdeaService.js`
-- [ ] T057 [US3] Add get idea detail method to IdeaService in `backend/src/services/IdeaService.js`
+- [x] T056 [US3] Implement role-based filtering in IdeaService for listing in `backend/src/services/IdeaService.js`
+- [x] T057 [US3] Add get idea detail method to IdeaService in `backend/src/services/IdeaService.js`
 
 **Backend - Controllers & Routes**
 
-- [ ] T058 [US3] Add GET /ideas endpoint to ideas controller in `backend/src/controllers/ideasController.js`
-- [ ] T059 [US3] Add GET /ideas/:id endpoint to ideas controller in `backend/src/controllers/ideasController.js`
-- [ ] T060 [US3] Update ideas routes in `backend/src/routes/ideasRoutes.js`
+- [x] T058 [US3] Add GET /ideas endpoint to ideas controller in `backend/src/controllers/ideasController.js`
+- [x] T059 [US3] Add GET /ideas/:id endpoint to ideas controller in `backend/src/controllers/ideasController.js`
+- [x] T060 [US3] Update ideas routes in `backend/src/routes/ideasRoutes.js`
 
 **Frontend - UI Components**
 
@@ -224,7 +224,7 @@
 
 ### Tests for User Story 4 
 
-- [x] T068 [US4] Create status transition tests in `backend/tests/evaluation.test.js` (valid/invalid transitions, required comments)
+- [ ] T068 [US4] Create status transition tests in `backend/tests/evaluation.test.js` (valid/invalid transitions, required comments)
 
 ### Implementation for User Story 4
 
